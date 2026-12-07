@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Cambridge Auto-Pilot Pro",
+  "version": "18.3.0",
+  "description": "Auto-Pilot hỗ trợ luyện tập Cambridge One với xác thực License Key.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://cambridgeone.org/*",
+    "https://*.cambridgeone.org/*",
+    "http://localhost:8787/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Cambridge Auto-Pilot Pro"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://cambridgeone.org/*", "https://*.cambridgeone.org/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["https://cambridgeone.org/*", "https://*.cambridgeone.org/*"]
+    }
+  ]
+}
